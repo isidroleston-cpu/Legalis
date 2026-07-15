@@ -1,0 +1,17 @@
+{
+  "name": "legalis",
+  "version": "1.0.0",
+  "description": "Legalis — accident & injury information directory (not a law firm).",
+  "main": "index.js",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6"
+  }
+}

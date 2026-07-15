@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">{{ site.name }}</div>
+        <p style="max-width: 42ch; margin-top: 0.75rem; color: #bcd0d6;">
+          {{ site.tagline }} Legalis is a free information resource for people
+          who have been in an accident — not a law firm.
+        </p>
+        <a href="{{ site.phoneHref }}" class="btn btn-call" style="margin-top: 0.5rem;">
+          Call {{ site.phoneDisplay }}
+        </a>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <h4>Site</h4>
+        <ul>
+          {% for item in site.nav %}
+            <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <nav class="footer-legal" aria-label="Legal">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-disclaimer">
+      <strong>Disclaimer:</strong> This information is for general educational
+      purposes only and is not legal advice. Laws vary by state and by case.
+      For advice about your specific situation, consult a licensed attorney.
+      Legalis is not a law firm, does not provide legal representation, and
+      using this site or calling {{ site.phoneDisplay }} does not create an
+      attorney-client relationship.
+    </p>
+    <p class="footer-bottom">
+      &copy; {{ currentYear }} {{ site.name }}. All rights reserved.
+    </p>
+  </div>
+</footer>

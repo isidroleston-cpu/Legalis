@@ -1,0 +1,98 @@
+---
+layout: layouts/base.njk
+title: Accident Information & Next Steps
+description: Free, plain-English information for people who've been in an accident. Understand your general situation and next steps, then call (631) 790-9145 to talk to someone.
+---
+
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <span class="eyebrow">General information, not legal advice</span>
+      <h1>You just want to know what happens next.</h1>
+      <p class="hero__lede">
+        Being in an accident is disorienting, even when everyone tells you
+        "it'll be fine." Legalis breaks down, in plain English, what people
+        generally deal with after a crash or injury — so you can get your
+        footing before you decide what to do.
+      </p>
+      <div class="hero__actions">
+        <a href="{{ site.phoneHref }}" class="btn btn-call">Call {{ site.phoneDisplay }}</a>
+        <a href="/topics/" class="btn btn-outline">Browse topics</a>
+      </div>
+      <p class="hero__reassure">No forms to sign. No pressure. Just information.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <hr class="horizon">
+</div>
+
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">How this site works</span>
+    <h2>Three steps, in an order that actually makes sense</h2>
+    <ol class="steps" style="margin-top: var(--space-4);">
+      <li>
+        <h3>Find your situation</h3>
+        <p>Browse topics like car accidents, slip &amp; fall, or motorcycle
+        crashes to see general information relevant to what happened to you.</p>
+      </li>
+      <li>
+        <h3>Understand the general shape of it</h3>
+        <p>Learn what commonly happens after this kind of accident — not
+        predictions about your case, just the general landscape.</p>
+      </li>
+      <li>
+        <h3>Talk to someone if you want next steps</h3>
+        <p>If you want advice specific to your situation, call
+        {{ site.phoneDisplay }} to talk it through with someone. No cost to call.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <span class="eyebrow">Topics</span>
+    <h2>What kind of accident are you dealing with?</h2>
+    <div class="grid grid-3" style="margin-top: var(--space-3);">
+      {% for topic in site.topicList %}
+        <a class="card" href="/topics/{{ topic.slug }}/">
+          <h3>{{ topic.title }}</h3>
+          <p>{{ topic.summary }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <hr class="horizon">
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="callout">
+      <div>
+        <h3>Not sure where to start?</h3>
+        <p>That's normal. Call and describe what happened — someone will
+        point you toward the right general information, no obligation.</p>
+      </div>
+      <a href="{{ site.phoneHref }}" class="btn btn-call">Call {{ site.phoneDisplay }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="disclaimer">
+      <strong>A note on what Legalis is:</strong> Legalis is a free
+      information resource, not a law firm. Nothing on this site is legal
+      advice, and reading it or calling {{ site.phoneDisplay }} doesn't create
+      an attorney-client relationship. Laws vary by state and by the facts of
+      your situation — for advice about your specific case, consult a
+      licensed attorney.
+    </div>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+---
+layout: layouts/base.njk
+title: Frequently Asked Questions
+description: Answers to common questions about Legalis, how the site works, and general information about the accident claims process.
+---
+
+<section class="section" style="padding-top: var(--space-5);">
+  <div class="container">
+    <span class="eyebrow">FAQ</span>
+    <h1>Frequently asked questions</h1>
+    <p class="hero__lede">General answers to things people commonly ask. If your question is about your specific situation, that's exactly what the phone call is for.</p>
+
+    <div style="max-width: 72ch; margin-top: var(--space-4);">
+
+      <details class="faq-item">
+        <summary>Is Legalis a law firm?</summary>
+        <p>No. Legalis is a free information resource for people who've been
+        in an accident. We don't provide legal representation, and nothing on
+        this site is legal advice. Calling {{ site.phoneDisplay }} does not
+        create an attorney-client relationship.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does it cost anything to call?</summary>
+        <p>No. Calling {{ site.phoneDisplay }} costs nothing and doesn't
+        obligate you to anything.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can you tell me if I have a case?</summary>
+        <p>No — we can't evaluate or predict the outcome of any specific
+        situation, and we'd be cautious of anyone who guarantees an outcome
+        without knowing the full facts and the law in your state. What we can
+        do is share general information and help point you toward someone
+        who can look at your specific situation.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How long do I have to take action after an accident?</summary>
+        <p>This depends on your state and the type of claim — there's no
+        single nationwide deadline. Any specific number you see online,
+        including elsewhere on this site, is an example only, not a fact
+        about your situation. If timing is a concern, it's worth confirming
+        directly with a licensed attorney rather than waiting.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do I need a lawyer?</summary>
+        <p>That depends on your situation, and it's a personal decision. Some
+        people choose to speak with an attorney early on simply to understand
+        their options, without any obligation to hire one.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What information should I have ready before I call?</summary>
+        <p>Whatever you're comfortable sharing is fine. Generally, it helps
+        to have a rough idea of what happened, when, and any documentation
+        you already have (photos, police report number, medical visits) —
+        but none of that is required just to ask questions.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is my information kept private if I fill out the contact form?</summary>
+        <p>See our <a href="/privacy/">Privacy Policy</a> for details on how
+        information submitted through this site is handled.</p>
+      </details>
+
+    </div>
+
+    <div class="callout" style="margin-top: var(--space-5);">
+      <div>
+        <h3>Still have questions?</h3>
+        <p>Call {{ site.phoneDisplay }} — a real conversation is often faster than reading.</p>
+      </div>
+      <a href="{{ site.phoneHref }}" class="btn btn-call">Call {{ site.phoneDisplay }}</a>
+    </div>
+  </div>
+</section>

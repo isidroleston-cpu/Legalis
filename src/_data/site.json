@@ -1,0 +1,24 @@
+{
+  "name": "Legalis",
+  "tagline": "Clear information after an accident.",
+  "phoneDisplay": "(631) 790-9145",
+  "phoneHref": "tel:+16317909145",
+  "email": "hello@legalis.example",
+  "url": "https://www.legalis.example",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Topics", "href": "/topics/" },
+    { "label": "Resources", "href": "/blog/" },
+    { "label": "FAQ", "href": "/faq/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "topicList": [
+    { "title": "Car Accidents", "slug": "car-accidents", "summary": "What tends to happen after a crash, from the scene to the paperwork." },
+    { "title": "Truck Accidents", "slug": "truck-accidents", "summary": "How larger commercial vehicle crashes tend to differ from car accidents." },
+    { "title": "Motorcycle Accidents", "slug": "motorcycle-accidents", "summary": "General information specific to motorcycle crash situations." },
+    { "title": "Pedestrian Accidents", "slug": "pedestrian-accidents", "summary": "What people on foot often need to know after being struck by a vehicle." },
+    { "title": "Slip & Fall Injuries", "slug": "slip-and-fall", "summary": "General information about falls on someone else's property." },
+    { "title": "Wrongful Death", "slug": "wrongful-death", "summary": "General information for families navigating the loss of a loved one." }
+  ]
+}

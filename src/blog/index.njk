@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+title: Resources
+description: Plain-English articles about accidents, insurance, and the general claims process. Not legal advice.
+---
+
+<section class="section" style="padding-top: var(--space-5);">
+  <div class="container">
+    <span class="eyebrow">Resources</span>
+    <h1>Articles &amp; general guides</h1>
+    <p class="hero__lede">Plain-English writing on accidents, insurance, and the general claims process — updated regularly.</p>
+
+    <div class="grid grid-3" style="margin-top: var(--space-4);">
+      {% for post in collections.posts %}
+        <a class="card" href="{{ post.url }}">
+          <span class="eyebrow" style="margin-bottom: 0.5rem;">{{ post.date | readableDate }}</span>
+          <h3>{{ post.data.title }}</h3>
+          <p>{{ post.data.description }}</p>
+        </a>
+      {% else %}
+        <p>New articles are on the way — check back soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>

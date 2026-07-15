@@ -1,0 +1,67 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Where uploaded images go, and the URL path the site uses to reach them
+media_folder: "src/images/uploads"
+public_folder: "/images/uploads"
+
+publish_mode: editorial_workflow
+
+collections:
+  # ---- Site-wide settings: phone number, nav, topic list ----
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "General Settings"
+        name: "general"
+        file: "src/_data/site.json"
+        fields:
+          - { label: "Site Name", name: "name", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Phone Number (display, e.g. (631) 790-9145)", name: "phoneDisplay", widget: "string" }
+          - { label: "Phone Number (link, e.g. tel:+16317909145)", name: "phoneHref", widget: "string" }
+          - { label: "Contact Email", name: "email", widget: "string" }
+          - { label: "Site URL", name: "url", widget: "string" }
+          - label: "Navigation"
+            name: "nav"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Link", name: "href", widget: "string" }
+          - label: "Topics shown on homepage"
+            name: "topicList"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Slug (must match a Topic Page's slug)", name: "slug", widget: "string" }
+              - { label: "One-line summary", name: "summary", widget: "string" }
+
+  # ---- Topic pages (Car Accidents, Slip & Fall, etc.) ----
+  - name: "topics"
+    label: "Topic Pages"
+    folder: "src/topics"
+    extension: "md"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/topic.njk" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Meta Description (for search engines)", name: "description", widget: "text" }
+      - { label: "Intro / Lede sentence", name: "lede", widget: "text", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  # ---- Blog / Resources posts ----
+  - name: "posts"
+    label: "Resources / Blog"
+    folder: "src/blog/posts"
+    extension: "md"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/post.njk" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Meta Description (for search engines)", name: "description", widget: "text" }
+      - { label: "Intro / Lede sentence", name: "lede", widget: "text", required: false }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Body", name: "body", widget: "markdown" }

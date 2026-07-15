@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Accident & Injury Topics
+description: Browse general information by accident type — car accidents, truck accidents, motorcycle accidents, pedestrian accidents, slip & fall, and wrongful death.
+---
+
+<section class="section" style="padding-top: var(--space-5);">
+  <div class="container">
+    <span class="eyebrow">Topics</span>
+    <h1>Find information for your situation</h1>
+    <p class="hero__lede">
+      Each topic below covers general information for that kind of accident —
+      what tends to happen, common terms you'll hear, and things people in
+      that situation often want to understand. None of it is advice about
+      your specific case.
+    </p>
+
+    <div class="grid grid-3" style="margin-top: var(--space-4);">
+      {% for topic in site.topicList %}
+        <a class="card" href="/topics/{{ topic.slug }}/">
+          <h3>{{ topic.title }}</h3>
+          <p>{{ topic.summary }}</p>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="callout" style="margin-top: var(--space-5);">
+      <div>
+        <h3>Don't see your situation?</h3>
+        <p>Call {{ site.phoneDisplay }} and describe what happened — we can
+        point you toward relevant general information.</p>
+      </div>
+      <a href="{{ site.phoneHref }}" class="btn btn-call">Call {{ site.phoneDisplay }}</a>
+    </div>
+  </div>
+</section>

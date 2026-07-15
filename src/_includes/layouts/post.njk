@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+---
+<section class="section" style="padding-top: var(--space-5);">
+  <div class="container">
+    <span class="eyebrow">Resources {% if date %}&middot; {{ date | readableDate }}{% endif %}</span>
+    <h1>{{ title }}</h1>
+    {% if lede %}<p class="hero__lede">{{ lede }}</p>{% endif %}
+
+    <div class="topic-body" style="margin-top: var(--space-4); max-width: 72ch;">
+      {{ content | safe }}
+    </div>
+
+    <div class="disclaimer" style="margin-top: var(--space-5);">
+      <strong>General information only:</strong> This article is for general
+      educational purposes and is not legal advice. Laws vary by state and
+      by case. For advice about your specific situation, consult a licensed
+      attorney.
+    </div>
+
+    <div class="callout" style="margin-top: var(--space-4);">
+      <div>
+        <h3>Have a question about your situation?</h3>
+        <p>Call {{ site.phoneDisplay }} — no cost, no obligation.</p>
+      </div>
+      <a href="{{ site.phoneHref }}" class="btn btn-call">Call {{ site.phoneDisplay }}</a>
+    </div>
+
+    <p style="margin-top: var(--space-4);"><a href="/blog/">&larr; Back to all resources</a></p>
+  </div>
+</section>
