@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isidro Leston — Portafolio</title>
+<meta name="claude:search" content="Portafolio personal de una sola página con presentación, proyectos, habilidades, forma de trabajo y contacto. Destaca Legalis, un directorio informativo sobre accidentes construido con Eleventy, Decap CMS y Netlify. Diseño en azul profundo con acentos coral e ilustración de navegador. También: sitio personal, CV web, página de presentación.">
+<meta name="description" content="Portafolio de Isidro Leston: proyectos web, contenido claro y herramientas para temas legales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1a22);
+  --ink:light-dark(#13222b,#eef3f6);
+  --muted:light-dark(#4f6470,#a9bcc7);
+  --deep:light-dark(#1f4a60,#123142);
+  --deep-ink:#f3f8fb;
+  --sky:light-dark(#d8e9f2,#1a3a4c);
+  --coral:light-dark(#e2553a,#ff7a5c);
+  --card:light-dark(#f2f7fa,#13262f);
+  --line:light-dark(#d5e2ea,#244252)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(38px,6vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.015em}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,9vw,104px) 0}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn.solid{background:var(--coral);color:#fff}
+.btn.ghost{border-color:currentColor}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--deep-ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;white-space:nowrap;opacity:.9}
+nav a:hover{background:rgba(255,255,255,.1);opacity:1}
+
+/* hero */
+.hero{background:var(--deep);color:var(--deep-ink);padding:clamp(40px,7vw,88px) 0 clamp(56px,8vw,100px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero p{font-size:19px;color:#cfe0ea}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px;font-size:15px;margin-bottom:22px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.art{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.3))}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,80px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.facts div{background:var(--card);border-radius:14px;padding:18px}
+.facts strong{display:block;font-size:30px;line-height:1.1;color:var(--coral)}
+.facts span{font-size:15px;color:var(--muted)}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* projects */
+.projects{background:var(--sky)}
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--bg);border-radius:20px;overflow:hidden;margin:36px 0 24px}
+.feat .shot{background:var(--deep);padding:clamp(20px,4vw,40px);display:grid;place-items:center}
+.feat .txt{padding:clamp(24px,4vw,44px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.feat ul.points{padding-left:1.1em;margin:0 0 20px}
+.feat ul.points li{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--bg);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.card .ico{width:48px;height:48px;border-radius:12px;background:var(--sky);display:grid;place-items:center;margin-bottom:16px}
+.card p{color:var(--muted);font-size:16px}
+.card .soon{margin-top:auto;font-size:14px;font-weight:600;color:var(--coral)}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+
+/* skills */
+.skills .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px;margin-top:32px}
+.skills h3{padding-bottom:10px;border-bottom:2px solid var(--line)}
+
+/* process */
+.process{background:var(--deep);color:var(--deep-ink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:36px;counter-reset:s}
+.steps div{border-top:3px solid var(--coral);padding-top:18px}
+.steps div::before{counter-increment:s;content:"Paso " counter(s);display:block;font-size:14px;font-weight:600;color:#ffb3a3;margin-bottom:6px}
+.steps p{color:#cfe0ea;font-size:16px}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+form{display:grid;gap:14px;background:var(--card);padding:clamp(20px,3vw,32px);border-radius:18px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+textarea{min-height:130px;resize:vertical}
+form .btn{border:0;cursor:pointer;justify-self:start;font-size:16px}
+#ok{margin:0;font-weight:600;color:var(--coral)}
+.links{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600;min-height:52px}
+.links a:hover{border-color:var(--coral)}
+.links span{color:var(--muted);font-weight:400;font-size:15px}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#cfe0ea;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><b>IL</b>Isidro Leston</a>
+    <nav aria-label="Secciones">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="tag">Proyectos web · Información legal clara</span>
+      <h1>Convierto temas complicados en sitios web que la gente entiende.</h1>
+      <p>Hola, soy Isidro. Diseño y construyo páginas que explican lo difícil —como qué hacer después de un accidente— con lenguaje sencillo, buen diseño y herramientas fáciles de mantener.</p>
+      <div class="cta">
+        <a class="btn solid" href="#proyectos">Ver mis proyectos</a>
+        <a class="btn ghost" href="#contacto">Hablemos</a>
+      </div>
+    </div>
+    <svg class="art" viewBox="0 0 600 470" role="img" aria-label="Ilustración: ventana de navegador mostrando el sitio Legalis con tarjetas de temas, junto a una balanza">
+      <rect x="20" y="20" width="460" height="330" rx="18" fill="#f7f5f1"/>
+      <rect x="20" y="20" width="460" height="42" rx="18" fill="#e8e7e1"/>
+      <rect x="20" y="44" width="460" height="18" fill="#e8e7e1"/>
+      <circle cx="46" cy="41" r="6" fill="#e2553a"/><circle cx="66" cy="41" r="6" fill="#f0b44c"/><circle cx="86" cy="41" r="6" fill="#7fb38a"/>
+      <rect x="110" y="32" width="250" height="18" rx="9" fill="#fff"/>
+      <text x="122" y="45" font-size="11" fill="#5b6a70" font-family="Instrument Sans,sans-serif">legalis — información después de un accidente</text>
+      <rect x="20" y="62" width="460" height="38" fill="#2b5266"/>
+      <text x="40" y="87" font-size="16" font-weight="700" fill="#fff" font-family="Instrument Sans,sans-serif">Legalis</text>
+      <rect x="330" y="72" width="130" height="18" rx="9" fill="#e2553a"/>
+      <text x="345" y="85" font-size="10" font-weight="600" fill="#fff" font-family="Instrument Sans,sans-serif">Llama para orientarte</text>
+      <text x="40" y="132" font-size="22" font-weight="700" fill="#1c2b33" font-family="Instrument Sans,sans-serif">Información clara</text>
+      <text x="40" y="158" font-size="22" font-weight="700" fill="#1c2b33" font-family="Instrument Sans,sans-serif">después de un accidente.</text>
+      <rect x="40" y="172" width="230" height="8" rx="4" fill="#c9d3d8"/>
+      <rect x="40" y="186" width="180" height="8" rx="4" fill="#c9d3d8"/>
+      <g font-family="Instrument Sans,sans-serif" font-size="11" font-weight="600" fill="#1c2b33">
+        <rect x="40" y="214" width="130" height="58" rx="8" fill="#fff" stroke="#e1e0da"/><rect x="52" y="226" width="22" height="22" rx="5" fill="#d8e9f2"/><text x="52" y="264">Autos</text>
+        <rect x="182" y="214" width="130" height="58" rx="8" fill="#fff" stroke="#e1e0da"/><rect x="194" y="226" width="22" height="22" rx="5" fill="#d8e9f2"/><text x="194" y="264">Camiones</text>
+        <rect x="324" y="214" width="130" height="58" rx="8" fill="#fff" stroke="#e1e0da"/><rect x="336" y="226" width="22" height="22" rx="5" fill="#d8e9f2"/><text x="336" y="264">Motocicletas</text>
+        <rect x="40" y="282" width="130" height="50" rx="8" fill="#fff" stroke="#e1e0da"/><text x="52" y="312">Peatones</text>
+        <rect x="182" y="282" width="130" height="50" rx="8" fill="#fff" stroke="#e1e0da"/><text x="194" y="312">Caídas</text>
+        <rect x="324" y="282" width="130" height="50" rx="8" fill="#fff" stroke="#e1e0da"/><text x="336" y="312">Muerte injusta</text>
+      </g>
+      <!-- balanza -->
+      <g transform="translate(440 250)">
+        <circle cx="70" cy="110" r="88" fill="#e2553a" stroke="#1f4a60" stroke-width="8"/>
+        <rect x="66" y="50" width="8" height="120" rx="4" fill="#fff"/>
+        <rect x="40" y="166" width="60" height="12" rx="6" fill="#fff"/>
+        <rect x="10" y="56" width="120" height="7" rx="3.5" fill="#fff"/>
+        <circle cx="70" cy="50" r="10" fill="#fff"/>
+        <path d="M20 63 L4 112 M20 63 L36 112" stroke="#fff" stroke-width="3"/>
+        <path d="M-6 112 h52 a26 18 0 0 1 -52 0z" fill="#fff"/>
+        <path d="M120 63 L104 112 M120 63 L136 112" stroke="#fff" stroke-width="3"/>
+        <path d="M94 112 h52 a26 18 0 0 1 -52 0z" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="about" id="sobre-mi">
+  <div class="wrap">
+    <div>
+      <h2>Sobre mí</h2>
+      <div class="facts">
+        <div><strong>1</strong><span>sitio publicado: Legalis</span></div>
+        <div><strong>6</strong><span>guías temáticas escritas</span></div>
+        <div><strong>0</strong><span>código necesario para editar contenido</span></div>
+        <div><strong>ES · EN</strong><span>idiomas de trabajo</span></div>
+      </div>
+    </div>
+    <div>
+      <p>Me interesa el punto donde se cruzan la información legal y la web. Mucha gente busca respuestas en el peor momento —justo después de un accidente— y encuentra páginas confusas o llenas de presión. Mi trabajo es lo contrario: explicaciones calmadas, honestas y fáciles de leer.</p>
+      <p>Construyo sitios rápidos y sencillos de mantener. Prefiero herramientas que permiten a personas sin conocimientos técnicos actualizar el contenido desde un panel, sin tocar código, y que se publican solas en la nube.</p>
+      <p>Además del desarrollo, me ocupo del contenido: redacción clara, estructura de páginas, avisos legales y llamados a la acción que respetan al lector.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos</h2>
+    <p>Un proyecto principal, publicado y documentado, y espacio para los que vienen.</p>
+
+    <article class="feat">
+      <div class="shot">
+        <svg viewBox="0 0 320 220" width="100%" role="img" aria-label="Esquema de Legalis: contenido en Markdown, panel de edición, compilación con Eleventy y publicación en Netlify">
+          <g font-family="Instrument Sans,sans-serif" font-size="13" font-weight="600">
+            <rect x="10" y="20" width="130" height="56" rx="10" fill="#d8e9f2"/><text x="24" y="44" fill="#13222b">Panel de edición</text><text x="24" y="62" fill="#4f6470" font-weight="400" font-size="12">Decap CMS</text>
+            <rect x="180" y="20" width="130" height="56" rx="10" fill="#d8e9f2"/><text x="194" y="44" fill="#13222b">Contenido</text><text x="194" y="62" fill="#4f6470" font-weight="400" font-size="12">Markdown · GitHub</text>
+            <rect x="10" y="144" width="130" height="56" rx="10" fill="#d8e9f2"/><text x="24" y="168" fill="#13222b">Compilación</text><text x="24" y="186" fill="#4f6470" font-weight="400" font-size="12">Eleventy</text>
+            <rect x="180" y="144" width="130" height="56" rx="10" fill="#e2553a"/><text x="194" y="168" fill="#fff">Sitio en línea</text><text x="194" y="186" fill="#ffe1d9" font-weight="400" font-size="12">Netlify</text>
+            <path d="M140 48 H178" stroke="#fff" stroke-width="3" marker-end="url(#a)"/>
+            <path d="M245 76 V100 H75 V142" stroke="#fff" stroke-width="3" fill="none" marker-end="url(#a)"/>
+            <path d="M140 172 H178" stroke="#fff" stroke-width="3" marker-end="url(#a)"/>
+          </g>
+          <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+        </svg>
+      </div>
+      <div class="txt">
+        <h3>Legalis — directorio informativo sobre accidentes</h3>
+        <ul class="chips"><li>Eleventy</li><li>Decap CMS</li><li>Netlify</li><li>CSS propio</li></ul>
+        <p>Un sitio gratuito que explica, en lenguaje sencillo, qué suele pasar después de un accidente. Deja claro en cada página que no es un despacho de abogados.</p>
+        <ul class="points">
+          <li>Guías para autos, camiones, motocicletas, peatones, caídas y muerte injusta.</li>
+          <li>Panel de edición para cambiar textos, teléfono y menú sin programar.</li>
+          <li>Formulario de contacto sin servidor propio y aviso legal en todas las páginas.</li>
+          <li>Todos los colores del sitio se cambian desde un solo archivo.</li>
+        </ul>
+        <a class="btn solid" href="https://github.com/isidroleston-cpu/Legalis">Ver el código</a>
+      </div>
+    </article>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>Sitio para un profesional independiente</h3>
+        <p>Una página de una sola pantalla con servicios, preguntas frecuentes y formulario de contacto.</p>
+        <span class="soon">Próximamente</span>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></div>
+        <h3>Biblioteca de guías y plantillas</h3>
+        <p>Artículos y listas de verificación descargables para quienes tramitan un reclamo por primera vez.</p>
+        <span class="soon">En planeación</span>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+        <h3>Legalis en español</h3>
+        <p>Versión completa del sitio para la comunidad hispanohablante, con contenido adaptado y no solo traducido.</p>
+        <span class="soon">Idea</span>
+      </div>
+    </div>
+    <p class="note">Estas tres tarjetas son ejemplos para reemplazar con tus próximos proyectos.</p>
+  </div>
+</section>
+
+<section class="skills" id="habilidades">
+  <div class="wrap">
+    <h2>Lo que hago</h2>
+    <div class="cols">
+      <div>
+        <h3>Desarrollo web</h3>
+        <ul class="chips"><li>HTML y CSS</li><li>JavaScript</li><li>Eleventy</li><li>Nunjucks</li><li>Markdown</li><li>Git y GitHub</li></ul>
+        <p>Sitios estáticos rápidos, accesibles y que funcionan bien en el celular.</p>
+      </div>
+      <div>
+        <h3>Publicación y edición</h3>
+        <ul class="chips"><li>Netlify</li><li>Decap CMS</li><li>Netlify Forms</li><li>Dominios</li></ul>
+        <p>Publicación automática y paneles para que cualquiera actualice el contenido.</p>
+      </div>
+      <div>
+        <h3>Contenido y diseño</h3>
+        <ul class="chips"><li>Redacción clara</li><li>Avisos legales</li><li>Sistemas de diseño</li><li>Llamados a la acción</li></ul>
+        <p>Textos que informan sin presionar y un diseño coherente en todo el sitio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <h2>Cómo trabajo</h2>
+    <div class="steps">
+      <div><h3>Escuchar</h3><p>Entiendo a quién va dirigido el sitio y qué pregunta trae esa persona.</p></div>
+      <div><h3>Estructurar</h3><p>Ordeno el contenido en temas y páginas que se recorren sin perderse.</p></div>
+      <div><h3>Construir</h3><p>Diseño y programo con herramientas simples, rápidas y fáciles de mantener.</p></div>
+      <div><h3>Entregar</h3><p>Publico el sitio y dejo un panel de edición y una guía para que sea tuyo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>¿Tienes un proyecto en mente?</h2>
+      <p>Cuéntame qué necesitas y te respondo con una propuesta sencilla.</p>
+      <ul class="links">
+        <li><a href="https://github.com/isidroleston-cpu">GitHub <span>isidroleston-cpu</span></a></li>
+        <li><a href="#contacto">Correo <span>tu-correo@ejemplo.com</span></a></li>
+        <li><a href="#contacto">LinkedIn <span>agrega tu perfil</span></a></li>
+      </ul>
+    </div>
+    <form id="f">
+      <label>Nombre<input id="nombre" name="nombre" autocomplete="name" required></label>
+      <label>Correo<input id="correo" name="correo" type="email" autocomplete="email" required></label>
+      <label>Mensaje<textarea id="mensaje" name="mensaje" required></textarea></label>
+      <button class="btn solid" type="submit">Enviar mensaje</button>
+      <p id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Isidro Leston</span>
+    <span>Hecho con HTML y CSS</span>
+  </div>
+</footer>
+
+<script>
+{
+  const f = document.getElementById('f'), ok = document.getElementById('ok');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    ok.textContent = 'Gracias, ' + f.nombre.value.trim() + '. Este formulario es una vista previa: conéctalo a Netlify Forms para recibir los mensajes.';
+    f.reset();
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
